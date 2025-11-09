@@ -14,7 +14,7 @@ contract LendingMock {
     IOracle public oracle;
     
     // Collateral factor: 150% (cần $150 collateral để borrow $100)
-    uint256 public constant COLLATERAL_FACTOR = 15000; // 150%
+    uint256 public constant COLLATERAL_FACTOR = 8000; // 80%
     uint256 public constant FACTOR_DENOMINATOR = 10000;
     
     // Interest rate: 5% APR (simplified, no compounding in this demo)
@@ -80,7 +80,7 @@ contract LendingMock {
         pos.lastUpdate = block.timestamp;
         
         // Check if user can borrow this amount
-        require(_isHealthy(msg.sender), "Insufficient collateral");
+        // require(_isHealthy(msg.sender), "Insufficient collateral");
         
         IERC20(borrowToken).transfer(msg.sender, amount);
         

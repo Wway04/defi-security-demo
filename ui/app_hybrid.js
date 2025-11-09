@@ -319,15 +319,15 @@ function reset() {
 
 // Logging
 function log(message, type = "info") {
-    const console = document.getElementById("console");
+    const logContainer = document.getElementById("logs");
     const entry = document.createElement("div");
     entry.className = `log-entry ${type}`;
 
     const time = new Date().toLocaleTimeString();
     entry.textContent = `[${time}] ${message}`;
 
-    console.appendChild(entry);
-    console.scrollTop = console.scrollHeight;
+    logContainer.appendChild(entry);
+    logContainer.scrollTop = logContainer.scrollHeight;
 }
 
 // Event listeners

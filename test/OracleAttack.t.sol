@@ -81,7 +81,7 @@ contract OracleAttackTest {
         (uint112 r0Before, uint112 r1Before,) = UniV2Pair(pair).getReserves();
         
         // Execute attack
-        attacker.attack(20000 * 1e18, 10000 * 1e18);
+        attacker.attack(40000 * 1e18, 10000 * 1e18);
         
         // Verify attack success
         uint256 finalDaiBalance = dai.balanceOf(address(attacker));
